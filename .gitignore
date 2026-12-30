@@ -8,3 +8,5 @@ venv/
 *.tfstate.*
 logs/
 app.env
+allure-results/
+*.jtl
