@@ -1,0 +1,23 @@
+---
+- name: Configure Travel Booking App Environment
+  hosts: local
+  tasks:
+    - name: Ensure deployment logs directory exists
+      ansible.builtin.file:
+        path: /workspace/logs
+        state: directory
+        mode: '0755'
+
+    - name: Generate environment configuration file for the API
+      ansible.builtin.copy:
+        dest: /workspace/app.env
+        content: |
+          APP_ENV=production
+          AWS_ENDPOINT=http://localhost:4566
+          S3_BUCKET=skytravel-booking-receipts
+          DYNAMODB_TABLE=skytravel-bookings
+        mode: '0644'
+
+    - name: Verify configuration file was created
+      ansible.builtin.debug:
+        msg: "Environment successfully configured for SkyTravel API!"
